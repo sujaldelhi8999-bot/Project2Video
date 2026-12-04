@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ProjectProfile",
+  "type": "object",
+  "required": ["project_name", "languages", "key_files", "security"],
+  "properties": {
+    "project_name": {"type": "string"},
+    "languages": {"type": "array", "items": {"type": "object", "required": ["name", "percent"],
+      "properties": {"name": {"type": "string"}, "percent": {"type": "number"}}}},
+    "primary_language": {"type": ["string", "null"]},
+    "frameworks": {"type": "array", "items": {"type": "string"}},
+    "dependencies": {"type": "object", "additionalProperties": {"type": "array", "items": {"type": "string"}}},
+    "entry_points": {"type": "array", "items": {"type": "string"}},
+    "config_files": {"type": "array", "items": {"type": "string"}},
+    "top_level_dirs": {"type": "array", "items": {"type": "string"}},
+    "file_count": {"type": "integer"},
+    "readme_excerpt": {"type": ["string", "null"]},
+    "key_files": {"type": "array", "items": {"type": "object", "required": ["path", "language", "snippet"],
+      "properties": {
+        "path": {"type": "string"}, "language": {"type": "string"}, "lines": {"type": "integer"},
+        "score": {"type": "number"}, "functions": {"type": "array", "items": {"type": "string"}},
+        "classes": {"type": "array", "items": {"type": "string"}},
+        "imports": {"type": "array", "items": {"type": "string"}},
+        "is_entry_point": {"type": "boolean"}, "snippet": {"type": "string"}}}},
+    "security": {"type": "object", "properties": {
+      "skipped_sensitive_files": {"type": "array", "items": {"type": "string"}},
+      "redactions_applied": {"type": "integer"}}}
+  }
+}

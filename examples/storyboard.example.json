@@ -1,0 +1,18 @@
+{
+  "title": "TaskFlow",
+  "video_type": "overview",
+  "theme": "dark",
+  "scenes": [
+    {"type": "title", "narration": "Tired of juggling to-do lists across five apps? Meet TaskFlow.",
+     "props": {"heading": "TaskFlow", "subtitle": "One inbox for every task"}},
+    {"type": "feature_list", "narration": "It pulls tasks from email and calendars, ranks them by urgency, and syncs across your devices.",
+     "props": {"heading": "What it does", "items": ["Import from email and calendar", "Smart priority ranking", "Cross-device sync"]}},
+    {"type": "architecture", "narration": "A FastAPI backend ingests data, a ranking service scores each task, and a Next.js frontend shows the result.",
+     "props": {"nodes": [{"id": "src", "label": "Email / Calendar"}, {"id": "api", "label": "FastAPI"}, {"id": "rank", "label": "Ranker"}, {"id": "ui", "label": "Next.js UI"}],
+               "edges": [{"from": "src", "to": "api"}, {"from": "api", "to": "rank"}, {"from": "rank", "to": "ui"}]}},
+    {"type": "tech_stack", "narration": "Built with Python, TypeScript, PostgreSQL and Redis.",
+     "props": {"heading": "Built with", "items": ["Python", "FastAPI", "Next.js", "PostgreSQL", "Redis"]}},
+    {"type": "outro", "narration": "TaskFlow. Your day, finally in one place.",
+     "props": {"heading": "TaskFlow", "subtitle": "github.com/you/taskflow"}}
+  ]
+}

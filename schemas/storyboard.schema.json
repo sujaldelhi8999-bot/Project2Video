@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Storyboard",
+  "description": "Contract between the AI and the Remotion renderer. The AI never writes video code; it only picks scene types and fills their props.",
+  "type": "object",
+  "required": ["title", "video_type", "scenes"],
+  "properties": {
+    "title": {"type": "string"},
+    "video_type": {"enum": ["overview", "walkthrough", "portfolio"]},
+    "fps": {"type": "integer", "default": 30},
+    "theme": {"enum": ["dark", "light"], "default": "dark"},
+    "scenes": {"type": "array", "minItems": 1, "items": {"type": "object",
+      "required": ["type", "narration"],
+      "properties": {
+        "type": {"enum": ["title", "feature_list", "code_highlight", "architecture", "tech_stack", "outro"]},
+        "narration": {"type": "string"},
+        "duration_sec": {"type": "number"},
+        "props": {"type": "object"}}}}
+  },
+  "x-scene-props": {
+    "title": {"heading": "string", "subtitle": "string"},
+    "feature_list": {"heading": "string", "items": "string[] (max 6)"},
+    "code_highlight": {"file": "string (must exist in profile.key_files)", "language": "string",
+                       "highlight_lines": "[start, end] relative to the snippet", "caption": "string"},
+    "architecture": {"nodes": "[{id, label}] (max 8)", "edges": "[{from, to, label?}]"},
+    "tech_stack": {"heading": "string", "items": "string[] (max 10)"},
+    "outro": {"heading": "string", "subtitle": "string"}
+  }
+}
